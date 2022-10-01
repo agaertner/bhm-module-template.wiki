@@ -57,9 +57,9 @@
     ```
 
 ### Workflow
-- Work on ``dev`` and PR to ``main``.
-- Pushes to ``dev`` will trigger an automated commit with version bumps (see [Automatic Actions](https://github.com/agaertner/bhm-module-template/wiki#automatic-actions)) meaning you should always pull (or Fast-Forward) before pushing.
-- PR contributions should go to ``dev`` first.
+- Work on ``dev`` and PR stable release-ready versions to ``main``.
+- Pushes to ``dev`` will trigger an automated follow-up commit with version bumps (see [Automatic Actions](https://github.com/agaertner/bhm-module-template/wiki#automatic-actions)) meaning you should always pull (or Fast-Forward) before pushing.
+- PR contributions and any intermediate work should go to ``dev`` first.
 
 ### Version Bumping
 - GitVersion follows ``Major.Minor.Patch.Tag`` version scheme as defined in [GitVersion.yml](https://github.com/agaertner/bhm-module-template/blob/main/GitVersion.yml).
