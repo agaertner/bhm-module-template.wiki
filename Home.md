@@ -1,5 +1,6 @@
 ### Prerequisites
-- A default branch called ``main``.
+- The CI workflow expects a default branch called ``main``.  
+Generating a repo from this template repo creates ``main`` automatically (see [Setup](https://github.com/agaertner/bhm-module-template/wiki#setup)).
 
 ### Setup
 
