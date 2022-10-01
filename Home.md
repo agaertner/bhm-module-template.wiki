@@ -64,8 +64,7 @@
 
 ### Version Bumping
 - GitVersion follows ``Major.Minor.Patch.Tag`` version scheme as defined in [GitVersion.yml](https://github.com/agaertner/bhm-module-template/blob/main/GitVersion.yml).
-- A module's ``manifest.json`` will only use ``Major.Minor.Patch``.
-- A projects ``AssemblyInfo.cs`` will use ``Major.Minor.Patch.Tag``.
+- Releases will only use ``Major.Minor.Patch``.
 - Commits can be prefixed with keywords to bump ``Major.Minor.Patch`` ([Conventional Commits](https://www.conventionalcommits.org/)):  
     For major: [^(BREAKING\sCHANGE)(\([\w\s-]*\))?:](https://regexr.com/6v7cc)  
     For minor: [^(feat)(\([\w\s-]*\))?:](https://regexr.com/6v7c6)  
