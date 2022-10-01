@@ -65,12 +65,12 @@ Generating a repo from this template repo creates ``main`` automatically (see [S
 - GitVersion follows ``Major.Minor.Patch.Tag`` version scheme as defined in [GitVersion.yml](https://github.com/agaertner/bhm-module-template/blob/main/GitVersion.yml).
 - A module's ``manifest.json`` will only use ``Major.Minor.Patch``.
 - A projects ``AssemblyInfo.cs`` will use ``Major.Minor.Patch.Tag``.
-- If a commit does not contain a bump prefix message it increments the tag part of the version.
-- Commits can be prefixed with keywords to bump the version ([Conventional Commits](https://www.conventionalcommits.org/)):  
+- Commits can be prefixed with keywords to bump ``Major.Minor.Patch`` ([Conventional Commits](https://www.conventionalcommits.org/)):  
     For major: [^(BREAKING\sCHANGE)(\([\w\s-]*\))?:](https://regexr.com/6v7cc)  
     For minor: [^(feat)(\([\w\s-]*\))?:](https://regexr.com/6v7c6)  
     For patch: [^(build|chore|ci|docs|fix|perf|refactor|revert|style|test)(\([\w\s-]*\))?:](https://regexr.com/6v7bt)  
     No bump: [^((.+)?\((none|skip|nobump)\):)](https://regexr.com/6v7cl)
+- If a commit does **not** contain a bump prefix message it increments just the tag part of the version.
 
 ### Automatic actions
 
