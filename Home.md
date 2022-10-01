@@ -1,3 +1,5 @@
+### Prerequisites
+- A default branch called ``main``.
 ### Setup
 #### Creating a brand new module using this workflow template
 1. Click *[Use this template](https://github.com/agaertner/bhm-module-template/generate)* to create a module repo.
@@ -7,12 +9,15 @@
     git tag v0.0.1
     git push origin --tags
     ```
-4. Create a new branch called ``dev``
+
+4. Check that the tag version matches your module's version in ``./src/manifest.json``.
+
+5. Create a new branch eg. ``dev``
     ```
-    git checkout -b dev
-    git push --set-upstream origin dev
+    git checkout -b <branch-name>
+    git push --set-upstream origin <branch-name>
     ```
-5. Finally, create a branch protection rule for ``main`` that forbids pushes without PR, even from yourself. (optional, but highly recommended)
+6. Finally, create a branch protection rule for ``main`` that forbids pushes without PR (optional, but highly recommended).
     ```
     <your repo> -> Settings -> Branches -> Branch Protection Rules -> Add rule
     ```
@@ -32,22 +37,29 @@
     git tag v<module-version>
     git push origin --tags
     ```
-6. Create a new branch called ``dev``
+
+7. Check that the tag version matches your module's version in ``./src/manifest.json``.
+
+8. Create a new development branch eg. ``dev``
     ```
-    git checkout -b dev
-    git push --set-upstream origin dev
+    git checkout -b <branch-name>
+    git push --set-upstream origin <branch-name>
     ```
 
-7. Finally, create a branch protection rule for ``main`` that forbids pushes without PR, even from yourself. (optional, but highly recommended)
+9. Finally, create a branch protection rule for ``main`` that forbids pushes without PR (optional, but highly recommended).
     ```
     <your repo> -> Settings -> Branches -> Branch Protection Rules -> Add rule
     ```
 
 ### Your workflow
-- Personal work or PR contributions should go to ``dev`` first to trigger automatic *Version Bumps*. 
-- Only when ``dev`` is considered ready for release manually make a PR from ``dev`` to ``main``.
+- Personal work or PR contributions should go to another development branch first eg. ``dev``.
+- Only when work is considered release-ready manually make a PR to ``main``.
 
 ### Automatic actions
-- On pushes to ``dev``: Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
-- On any pull request: Creates an artifact as ``<namespace>.<version>-pr.<number>.bhm`` to quickly download and test before merging.
-- On pushes to ``main``: Builds and uploads a release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
+**Staging**
+- On any pull request changes: 
+    1. Creates an artifact as ``<namespace>.<version>-pr.<number>.bhm`` to quickly download and test before merging.
+**Deployment**
+- On **merged PRs** to ``main``: 
+    1. Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
+    2. Builds and uploads a release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
