@@ -82,8 +82,9 @@
 #### Integration
 - On pushes to ``dev``:  
     1. Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
+    2. Builds and uploads a pre-release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
 
 #### Deployment
 
 - On merged PRs to ``main``:  
-    1. Builds and uploads a pre-release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
+    1. Builds and uploads a release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
