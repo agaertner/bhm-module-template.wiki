@@ -74,15 +74,15 @@
 
 ### Automatic actions
 
-#### Staging
-
-- On pull requests: 
-    1. Creates an artifact as ``<namespace>.<version>-pr.<number>.bhm`` to quickly download and test before merging.
-
 #### Integration
 - On pushes to ``dev``:  
     1. Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
     2. Builds and uploads a pre-release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
+
+#### Staging
+
+- On pull requests: 
+    1. Creates an artifact as ``<namespace>.<version>-pr.<number>.bhm`` to quickly download and test before merging.
 
 #### Deployment
 
