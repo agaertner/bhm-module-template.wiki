@@ -16,11 +16,6 @@ Generating a repo from this template repo creates ``main`` automatically (see [S
 
 4. Check that the tag version matches your module's version in ``./src/manifest.json``.
 
-5. Finally, create a branch protection rule for ``main`` that forbids pushes without PR (optional, but highly recommended).
-    ```
-    <your repo> -> Settings -> Branches -> Branch Protection Rules -> Add rule
-    ```
-
 #### Converting existing modules to this workflow template
 
 1. Click *[Use this template](https://github.com/agaertner/bhm-module-template/generate)* to create a module repo.
@@ -39,11 +34,6 @@ Generating a repo from this template repo creates ``main`` automatically (see [S
     ```
 
 7. Check that the tag version matches your module's version in ``./src/manifest.json``.
-
-8. Finally, create a branch protection rule for ``main`` that forbids pushes without PR (optional, but highly recommended).
-    ```
-    <your repo> -> Settings -> Branches -> Branch Protection Rules -> Add rule
-    ```
 
 ### Workflow
 - Always pull before pushing to ``main``.
