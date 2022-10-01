@@ -1,7 +1,10 @@
 ### Prerequisites
 - A default branch called ``main``.
+
 ### Setup
+
 #### Creating a brand new module using this workflow template
+
 1. Click *[Use this template](https://github.com/agaertner/bhm-module-template/generate)* to create a module repo.
 2. Clone your newly created repo locally
 3. Add a start version tag
@@ -12,7 +15,7 @@
 
 4. Check that the tag version matches your module's version in ``./src/manifest.json``.
 
-5. Create a new branch eg. ``dev``
+5. Create a new branch eg. ``dev``.
     ```
     git checkout -b <branch-name>
     git push --set-upstream origin <branch-name>
@@ -23,6 +26,7 @@
     ```
 
 #### Converting existing modules to this workflow template
+
 1. Click *[Use this template](https://github.com/agaertner/bhm-module-template/generate)* to create a module repo.
 2. Clone your newly created repo locally
 3. Copy your module project files to ``./src/``
@@ -40,7 +44,7 @@
 
 7. Check that the tag version matches your module's version in ``./src/manifest.json``.
 
-8. Create a new development branch eg. ``dev``
+8. Create a new development branch eg. ``dev``.
     ```
     git checkout -b <branch-name>
     git push --set-upstream origin <branch-name>
@@ -52,14 +56,19 @@
     ```
 
 ### Your workflow
+
 - Personal work or PR contributions should go to another development branch first eg. ``dev``.
 - Only when work is considered release-ready manually make a PR to ``main``.
 
 ### Automatic actions
-**Staging**
+
+#### Staging
+
 - On any pull request changes: 
     1. Creates an artifact as ``<namespace>.<version>-pr.<number>.bhm`` to quickly download and test before merging.
-**Deployment**
+
+#### Deployment
+
 - On **merged PRs** to ``main``: 
     1. Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
     2. Builds and uploads a release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
