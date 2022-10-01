@@ -66,10 +66,10 @@ Generating a repo from this template repo creates ``main`` automatically (see [S
 - A module's ``manifest.json`` will only use ``Major.Minor.Patch``.
 - A projects ``AssemblyInfo.cs`` will use ``Major.Minor.Patch.Tag``.
 - If a commit does not contain a bump prefix message it increments the tag part of the version.
-- Commits can be prefixed with keywords to bump the version:  
-    For major: ['^((💥)?BREAKING\sCHANGE)(\([\w\s-]*\))?:'](regexr.com/6v7cc)  
-    For minor: ['^((✨|🌟|🎉)?feat)(\([\w\s-]*\))?:'](regexr.com/6v7c6)  
-    For patch: ['^((🔨|🔧)?build|(🗑️)?chore|(👷|💚)?ci|(📝|💡)?docs|(🐛|🪲|🐜|🩹|🚑️|🔒️)?fix|(⚡️)?perf|(♻️)?refactor|(⏪️)?revert|(💄)?style|(✅|🧪)?test)(\([\w\s-]*\))?:'](regexr.com/6v7bt)  
+- Commits can be prefixed with keywords to bump the version (follows [Conventional Commits](https://www.conventionalcommits.org/)):  
+    For major: [^(BREAKING\sCHANGE)(\([\w\s-]*\))?:](regexr.com/6v7cc)  
+    For minor: [^(feat)(\([\w\s-]*\))?:](regexr.com/6v7c6)  
+    For patch: [^(build|chore|ci|docs|fix|perf|refactor|revert|style|test)(\([\w\s-]*\))?:](regexr.com/6v7bt)  
     No bump: ['^((.+)?\((none|skip|nobump)\):)'](regexr.com/6v7cl)
 
 ### Automatic actions
