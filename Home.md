@@ -1,6 +1,5 @@
 ### Prerequisites
-- The CI workflow expects a default branch called ``main``.  
-Generating a repo from this template repo creates ``main`` automatically (see [Setup](https://github.com/agaertner/bhm-module-template/wiki#setup)).
+- The CI workflow expects a default branch called ``main`` and a development branch called ``dev`` (see [Setup](https://github.com/agaertner/bhm-module-template/wiki#setup)).
 
 ### Setup
 
@@ -15,6 +14,17 @@ Generating a repo from this template repo creates ``main`` automatically (see [S
     ```
 
 4. Check that the tag version matches your module's version in ``./src/manifest.json``.
+
+5. Create a development branch called ``dev``.
+    ```
+    git checkout -b dev
+    git push --set-upstream origin dev
+    ```
+
+6. Finally, create a branch protection rule for ``main`` that forbids pushes without PR (optional, but highly recommended).
+    ```
+    <your repo> -> Settings -> Branches -> Branch Protection Rules -> Add rule
+    ```
 
 #### Converting existing modules to this workflow template
 
@@ -35,8 +45,21 @@ Generating a repo from this template repo creates ``main`` automatically (see [S
 
 7. Check that the tag version matches your module's version in ``./src/manifest.json``.
 
+8. Create a development branch called ``dev``.
+    ```
+    git checkout -b dev
+    git push --set-upstream origin dev
+    ```
+
+9. Finally, create a branch protection rule for ``main`` that forbids pushes without PR (optional, but highly recommended).
+    ```
+    <your repo> -> Settings -> Branches -> Branch Protection Rules -> Add rule
+    ```
+
 ### Workflow
-- Always pull before pushing to ``main``.
+- Work on ``dev`` and PR to ``main``.
+- Pushes to ``dev`` will trigger an automated commit with version bumps (see [Automatic Actions](https://github.com/agaertner/bhm-module-template/wiki#automatic-actions)) meaning you should always pull (or Fast-Forward) before pushing.
+- PR contributions should go to ``dev`` first.
 
 ### Version Bumping
 - GitVersion follows ``Major.Minor.Patch.Tag`` version scheme as defined in [GitVersion.yml](https://github.com/agaertner/bhm-module-template/blob/main/GitVersion.yml).
@@ -56,8 +79,11 @@ Generating a repo from this template repo creates ``main`` automatically (see [S
 - On pull requests: 
     1. Creates an artifact as ``<namespace>.<version>-pr.<number>.bhm`` to quickly download and test before merging.
 
+#### Integration
+- On pushes to ``dev``:  
+    1. Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
+
 #### Deployment
 
-- On pushes to ``main`` (including merged PRs): 
-    1. Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
-    2. Builds and uploads a pre-release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
+- On merged PRs to ``main``:  
+    1. Builds and uploads a pre-release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
