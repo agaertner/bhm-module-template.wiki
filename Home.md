@@ -57,7 +57,7 @@
     ```
 
 ### Workflow
-- Work on ``dev`` and PR stable release-ready versions to ``main``.
+- Work on ``dev`` and create a PR for release-ready versions to ``main``.
 - Pushes to ``dev`` will trigger an automated follow-up commit with version bumps (see [Automatic Actions](https://github.com/agaertner/bhm-module-template/wiki#automatic-actions)) meaning you should always pull (or Fast-Forward) before pushing.
 - PR contributions and any intermediate work should go to ``dev`` first.
 
