@@ -82,7 +82,7 @@
 #### Staging
 
 - On pull requests: 
-    1. Creates an artifact as ``<namespace>.<version>-pr.<number>.bhm`` to quickly download and test before merging.
+    1. Creates an artifact as ``<namespace>.<version>-pr.<number>.bhm`` accessible under action summary to quickly download and test before merging.
 
 #### Deployment
 
