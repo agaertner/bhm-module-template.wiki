@@ -74,7 +74,7 @@
 
 ### Automatic actions
 
-- Only commits with changes in the project directory ``/src/*`` will trigger an action.
+- Only commits with changes in the project directory ``src/`` will trigger an action.
 
 #### Integration
 - On pushes to ``dev``:  
