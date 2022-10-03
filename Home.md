@@ -74,6 +74,8 @@
 
 ### Automatic actions
 
+- Only commits with changes in the project directory ``/src/*`` will trigger an action.
+
 #### Integration
 - On pushes to ``dev``:  
     1. Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
