@@ -1,11 +1,12 @@
 ### Prerequisites
-- The CI workflow expects a default branch called ``main`` and a development branch called ``dev`` (see [Setup](https://github.com/agaertner/bhm-module-template/wiki#setup)).
+- GitHub account that is logged in.
+- The automated workflow actions expect a default branch called ``main`` and a development branch called ``dev`` (follow the [Setup](https://github.com/agaertner/bhm-module-template/wiki#setup)).
 
 ### Setup
 
 #### Creating a brand new module using this workflow template
 
-1. Click *[Use this template](https://github.com/agaertner/bhm-module-template/generate)* to create a module repo.
+1. Click *[Use this template](https://github.com/agaertner/bhm-module-template/generate)* to create a module repo (requires GitHub account).
 2. Clone your newly created repo locally
 3. Add a start version tag
     ```
@@ -28,7 +29,7 @@
 
 #### Converting existing modules to this workflow template
 
-1. Click *[Use this template](https://github.com/agaertner/bhm-module-template/generate)* to create a module repo.
+1. Click *[Use this template](https://github.com/agaertner/bhm-module-template/generate)* to create a module repo (requires GitHub account).
 2. Clone your newly created repo locally
 3. Copy your module project files to ``./src/``
 4. Make sure the following paths are correct and the files exist:
