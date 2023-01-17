@@ -60,12 +60,12 @@
 ### Workflow
 - Collect work on ``dev`` and create a PR for release-ready versions to ``main``.
 - Pipeline: ``<feature-branch>`` -> ``dev`` -> ``main``.
-- Pushes to ``dev`` will trigger an automated follow-up commit with version bumps (see [Automatic Actions](https://github.com/agaertner/bhm-module-template/wiki#automatic-actions)) meaning you should always pull (or Fast-Forward) before pushing.
 - PR contributions and any intermediate work should go to ``dev`` first.
+- Pushes to ``dev`` will trigger an automated follow-up PR with version bumps (see [Automatic Actions](https://github.com/agaertner/bhm-module-template/wiki#automatic-actions)) that you can merge to bump your module version.
 
 ### Version Bumping
-- GitVersion follows ``Major.Minor.Patch.Tag`` version scheme as defined in [GitVersion.yml](https://github.com/agaertner/bhm-module-template/blob/main/GitVersion.yml).
-- Releases will only use ``Major.Minor.Patch``.
+- GitVersion follows ``Major.Minor.Patch.Tag`` version scheme as defined in [GitVersion.yml](https://github.com/agaertner/bhm-module-template/blob/main/GitVersion.yml).  
+- Releases and the module's ``manifest.json`` will just use ``Major.Minor.Patch``.  
 - Commits can be prefixed with keywords to bump ``Major.Minor.Patch`` ([Conventional Commits](https://www.conventionalcommits.org/)):  
     For major: [^(BREAKING\sCHANGE)(\([\w\s-]*\))?:](https://regexr.com/6v7cc)  
     For minor: [^(feat)(\([\w\s-]*\))?:](https://regexr.com/6v7c6)  
@@ -79,8 +79,8 @@
 
 #### Integration
 - On pushes to ``dev``:  
-    1. Bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``
-    2. Builds and uploads a pre-release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
+    1. Checks out a new branch ``actions/version-bump`` and bumps the version in  ``src/manifest.json`` (if major/minor/patch increment) and ``src/Properties/AssemblyInfo.cs``.
+    2. Creates a new PR ``dev <- actions/version-bump`` that can be merged if work is done.
 
 #### Staging
 
@@ -90,4 +90,5 @@
 #### Deployment
 
 - On merged PRs to ``main``:  
-    1. Builds and uploads a release with tag ``v<version>`` as ``<namespace>.<version>.bhm``
+    1. Creates a release draft with tag ``v<version>`` and change log
+    2. Builds, uploads and attaches the module as ``<namespace>.<version>.bhm`` to the release draft.
