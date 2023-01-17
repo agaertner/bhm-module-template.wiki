@@ -2,6 +2,8 @@
 - GitHub account that is logged in.
 - The automated workflow actions expect a default branch called ``main`` and a development branch called ``dev`` (follow the [Setup](https://github.com/agaertner/bhm-module-template/wiki#setup)).
 
+**Note**: The branch ``actions/version-bump`` will be checked out from ``dev`` and renewed each time a version bump occurs. A version bump appears as a Pull Request: ``dev <- actions/version-bump``.
+
 ### Setup
 
 #### Creating a brand new module using this workflow template
